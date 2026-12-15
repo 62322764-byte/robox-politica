@@ -24,7 +24,7 @@
 <main>
 
 <h1>Política de privacidad de Robot-X</h1>
-<p class="mut">Última actualización: 9 de diciembre de 2026 (versión 2.3.6, compilación 18)</p>
+<p class="mut">Última actualización: 15 de diciembre de 2026 (versión 2.3.6, compilación 20)</p>
 
 <p>Robot-X es un asistente para Android que flota sobre tus aplicaciones y te ayuda con voz, notas, calculadora, modo estudio, finanzas, agenda, alarmas, linterna, capturas y grabaciones de pantalla. Esta política explica qué información usa la app, para qué, qué sale de tu teléfono y qué control tienes.</p>
 <p><strong>En resumen:</strong> Robot-X no te pide crear una cuenta, no muestra anuncios, no incluye herramientas de publicidad ni de analítica propias y no vende ni comparte tus datos. El único componente que envía métricas técnicas de uso es ML Kit de Google (ver la sección 5). Casi todo ocurre en tu teléfono. Solo sale de él lo necesario para la función que tú pides: el texto de tus preguntas y órdenes a la IA, y únicamente cuando lo pides expresamente, la imagen de tu pantalla o de la cámara («qué ves»), el texto de un documento que pides analizar, o tus notas al buscarlas por significado. El texto de tus mensajes y correos no sale del teléfono. Si usas la voz, el audio lo procesa el reconocimiento de voz de Google.</p>
@@ -44,6 +44,16 @@
     <td><strong>Órdenes y preguntas a la IA</strong> (voz o texto)</td>
     <td>Entender qué quieres hacer (abrir una app, poner una alarma, crear una nota o un evento, llamar, etc.) y ejecutarlo, o responder tu pregunta.</td>
     <td>Sí, a <code>robox-serve.robox-serve.workers.dev</code> (Cloudflare) por HTTPS: la frase que dices o escribes (hasta 500 caracteres), la fecha y hora actuales y las últimas frases de la conversación (lo que dijiste y lo que respondió Robot-X, hasta 6 turnos). Si en la frase dices el nombre de un contacto o el título de un evento, o si Robot-X acaba de leerte una nota tuya, viaja como parte de esa conversación. Cuando Robot-X te lee mensajes, SMS, correos, notificaciones o tu agenda, en la conversación solo queda quién escribió (o de qué día era la agenda), nunca el texto: así puedes decir «llama a quien me escribió» sin que el contenido salga del teléfono. Cada petición lleva además una <strong>firma de seguridad</strong> hecha con una clave aleatoria que se crea en tu teléfono (no contiene datos tuyos, pero es la misma para cada instalación): el servidor la usa solo para comprobar que la petición no fue alterada y para limitar cuántas peticiones se hacen por minuto, y no la guarda. No se envían tu nombre, tu lista de contactos ni otros identificadores del dispositivo.</td>
+  </tr>
+  <tr>
+    <td><strong>Cómo quieres que te llame</strong> (señor, señora, joven, tu nombre… o nada; es opcional)</td>
+    <td>Para dirigirse a ti como prefieres</td>
+    <td>Lo eliges tú: Robot-X no lo deduce de tu voz. Se guarda en los ajustes de la app, en tu teléfono, y Robot-X no lo añade a lo que envía al servidor de IA; si dices tu nombre al hablar con él, esa frase puede viajar como parte de la conversación. Puedes cambiarlo o quitarlo en la pestaña Robot.</td>
+  </tr>
+  <tr>
+    <td><strong>Memoria</strong> (lo que le pides recordar: «recuerda que…», o lo que escribes en Ajustes › Memoria)</td>
+    <td>Responderte teniendo en cuenta lo que le pediste recordar.</td>
+    <td>Se guarda <strong>cifrada en tu teléfono</strong> y no entra en las copias de seguridad. Cuando una pregunta va a la IA en internet, la acompañan solo los recuerdos relacionados con ella o, si hablas de ti («mi», «me») y ninguno coincide, los 3 últimos. El servidor no los guarda. Puedes verlos, borrarlos o apagar la memoria en Ajustes › Memoria. Robot-X intenta rechazar contraseñas, PIN y datos bancarios, pero podría no reconocerlos todos: no los guardes ahí.</td>
   </tr>
   <tr>
     <td><strong>Buscar en tus notas por significado</strong></td>
@@ -72,8 +82,13 @@
   </tr>
   <tr>
     <td><strong>Voz (micrófono)</strong></td>
-    <td>Entender lo que dices al hablar con Robot-X o al dictar una nota. La conversación es continua: después de cada respuesta, Robot-X sigue escuchando <strong>unos 12 segundos</strong> (15 si te hizo una pregunta) por si quieres seguir, sin que repitas su nombre; si en ese tiempo no le das una orden, deja de escuchar.</td>
+    <td>Entender lo que dices al hablar con Robot-X o al dictar una nota. La conversación es continua: después de cada respuesta, Robot-X sigue escuchando <strong>unos 12 segundos</strong> (15 si te hizo una pregunta y 30 si acabas de interrumpirlo) por si quieres seguir, sin que repitas su nombre; si en ese tiempo no le das una orden, deja de escuchar.</td>
     <td>Robot-X no graba ni guarda audio. El audio lo recibe el servicio de reconocimiento de voz de Google instalado en tu teléfono, que puede enviarlo a sus servidores según su propia política; si el reconocimiento por internet falla, Robot-X vuelve a intentarlo con el reconocimiento de Google dentro del teléfono, cuando está disponible. Robot-X solo recibe el texto resultante. Durante esos segundos de escucha, las frases que no van dirigidas a Robot-X (la televisión, la música u otras personas) se descartan <strong>en tu teléfono</strong> y no se envían a nuestro servidor.</td>
+  </tr>
+  <tr>
+    <td><strong>Interrumpir a Robot-X hablando (micrófono, se puede apagar)</strong></td>
+    <td>Para que puedas interrumpirlo con la voz mientras piensa o habla, solo durante una conversación.</td>
+    <td>No. Solo mide el volumen y busca unas pocas palabras («para», «espera», «cállate», su nombre) y lo hace <strong>dentro de tu teléfono</strong>, con el reconocedor Vosk. El audio no se graba, no se guarda y no se envía.</td>
   </tr>
   <tr>
     <td><strong>Palabra de activación (micrófono, opcional)</strong></td>
@@ -203,10 +218,11 @@
 <p><strong>Límites diarios.</strong> Para no superar los límites gratuitos de los servicios que usa, el servidor de Robot-X lleva la cuenta de cuántas peticiones se hacen <strong>en total</strong> cada día entre todas las personas (preguntas a la IA, búsquedas de YouTube y caracteres de voz; por ejemplo, «412 preguntas el 18 de noviembre»). Esa cuenta se guarda en una base de datos de Cloudflare (D1) y en su almacenamiento de respaldo, y <strong>solo contiene números por día</strong>: no incluye quién hizo la petición, ni su contenido, ni la dirección IP, ni ningún identificador tuyo o de tu teléfono. Se borra a los 2 días. Si un día se alcanza el límite, esa función del servidor deja de responder hasta el día siguiente y el resto de Robot-X sigue funcionando.</p>
 <p>Además, la app depende de servicios de tu teléfono con sus propias políticas: el reconocimiento de voz de Google y el motor de texto a voz de Android.</p>
 <p><strong>ML Kit de Google.</strong> Robot-X incluye ML Kit para reconocer, dentro del teléfono, el texto de la pantalla («lee esto», «traduce esto»), de la cámara («lee este papel») y de los PDF escaneados. Según la documentación de Google, ML Kit envía a Google por HTTPS datos técnicos de diagnóstico y uso: el fabricante y modelo del teléfono, la versión de Android, el nombre y la versión de la app, un identificador por instalación y métricas de rendimiento y de uso de la función (por ejemplo, tamaños de entrada y salida y códigos de error). Google indica que los usa para diagnóstico y analítica de uso y que no los transfiere a terceros. Entre esos datos no figuran las imágenes de tu pantalla o de la cámara ni el texto reconocido. Google los trata según su <a href="https://policies.google.com/privacy">Política de privacidad</a>.</p>
+<p><strong>Compra voluntaria (Google Play).</strong> Si decides apoyar a Robot-X, el pago lo procesa Google Play con tu cuenta de Google. Robot-X no ve ni guarda los datos de tu tarjeta: solo recibe de Google la confirmación de la compra y guarda en el teléfono que ya apoyaste, para no volver a mostrarte la invitación. La biblioteca de pagos de Google puede enviar a Google datos técnicos de funcionamiento.</p>
 <p>Robot-X no incluye SDK de publicidad ni de analítica propios, y no vende tus datos ni los comparte con anunciantes.</p>
 
 <h2>6. Copias de seguridad</h2>
-<p><strong>Copia de Google.</strong> Tus notas (su texto), horario, gastos, exámenes, tareas, cursos, costumbres de uso, ajustes, tu último comando y la última ubicación aproximada guardada para el clima pueden incluirse en la copia de seguridad de Google de tu dispositivo, si la tienes activada, y transferirse a un teléfono nuevo. Esa copia la gestiona Google, no Robot-X. Las fotos y videos de las notas no se respaldan.</p>
+<p><strong>Copia de Google.</strong> Tus notas (su texto), horario, gastos, exámenes, tareas, cursos, costumbres de uso, ajustes, tu último comando y la última ubicación aproximada guardada para el clima pueden incluirse en la copia de seguridad de Google de tu dispositivo, si la tienes activada, y transferirse a un teléfono nuevo. Esa copia la gestiona Google, no Robot-X. Las fotos y videos de las notas y la memoria de Robot-X no se respaldan.</p>
 <p><strong>Copia en Descargas.</strong> Si usas <em>Ajustes › Copia de seguridad</em>, el archivo queda en la carpeta Descargas de tu teléfono como se explica en la sección 2. Robot-X no lo sube a ningún sitio.</p>
 
 <h2>7. Conservación y tus derechos</h2>
